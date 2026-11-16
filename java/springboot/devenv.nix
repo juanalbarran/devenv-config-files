@@ -1,14 +1,14 @@
 # java/devenv.nix
 {pkgs, ...}: let
-  application_name = "application_name";
-  database_name = "database_name";
-  database_username = "database_username";
-  database_password = "database_password";
+  application_name = "";
+  database_name = "";
+  database_username = "";
+  database_password = "";
   database_host = "127.0.0.1";
   # Give every project its own ports, so two projects can run at the same time
-  database_port = 5432;
-  server_port = 8080;
-  debug_port = 5005;
+  database_port = 5433;
+  server_port = 8081;
+  debug_port = 5006;
   allowed-origins = "http://localhost:3000";
 in {
   # https://devenv.sh/basics/

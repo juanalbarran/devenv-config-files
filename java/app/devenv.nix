@@ -1,23 +1,21 @@
-# java/app/devenv.nix
+# devenv.nix
 {pkgs, ...}: let
-  application_name = "application_name";
+  application_name = "";
 in {
   # https://devenv.sh/basics/
-  env.GREET = "Java & Spring Boot Development";
+  env.GREET = "";
   env.application_name = application_name;
-
-  packages = with pkgs; [
-    maven
-  ];
 
   languages.java = {
     enable = true;
-    jdk.package = pkgs.temurin-bin-21;
+    jdk.package = pkgs.jdk21;
+    maven.enable = true;
+    lsp.enable = false;
   };
 
   enterShell = ''
     echo "--- $GREET ---"
     java -version
-    gradle -version
+    mvn -version
   '';
 }
